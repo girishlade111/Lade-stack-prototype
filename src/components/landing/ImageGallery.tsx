@@ -1,39 +1,7 @@
-import Image from "next/image";
+"use client";
+import { ParallaxScrollSecond } from "@/components/ui/parallax-scroll";
 
 export function ImageGallery() {
-  const images = [
-    {
-      src: "https://placehold.co/600x400.png",
-      alt: "Placeholder image 1",
-      hint: "abstract technology",
-    },
-    {
-      src: "https://placehold.co/400x600.png",
-      alt: "Placeholder image 2",
-      hint: "modern office",
-    },
-    {
-      src: "https://placehold.co/600x400.png",
-      alt: "Placeholder image 3",
-      hint: "team collaboration",
-    },
-    {
-      src: "https://placehold.co/600x400.png",
-      alt: "Placeholder image 4",
-      hint: "data analytics",
-    },
-    {
-      src: "https://placehold.co/400x600.png",
-      alt: "Placeholder image 5",
-      hint: "software interface",
-    },
-    {
-      src: "https://placehold.co/600x400.png",
-      alt: "Placeholder image 6",
-      hint: "cloud computing",
-    },
-  ];
-
   return (
     <section className="bg-background py-24 sm:py-32">
       <div className="container mx-auto px-6">
@@ -45,97 +13,20 @@ export function ImageGallery() {
             A glimpse into the beautiful and functional interfaces of our products.
           </p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="grid gap-4">
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[0].src}
-                alt={images[0].alt}
-                width={600}
-                height={400}
-                data-ai-hint={images[0].hint}
-              />
-            </div>
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[1].src}
-                alt={images[1].alt}
-                width={400}
-                height={600}
-                data-ai-hint={images[1].hint}
-              />
-            </div>
-          </div>
-          <div className="grid gap-4">
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[2].src}
-                alt={images[2].alt}
-                width={600}
-                height={400}
-                data-ai-hint={images[2].hint}
-              />
-            </div>
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[3].src}
-                alt={images[3].alt}
-                width={600}
-                height={400}
-                data-ai-hint={images[3].hint}
-              />
-            </div>
-          </div>
-          <div className="grid gap-4">
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[4].src}
-                alt={images[4].alt}
-                width={400}
-                height={600}
-                data-ai-hint={images[4].hint}
-              />
-            </div>
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[5].src}
-                alt={images[5].alt}
-                width={600}
-                height={400}
-                data-ai-hint={images[5].hint}
-              />
-            </div>
-          </div>
-           <div className="grid gap-4">
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[0].src}
-                alt={images[0].alt}
-                width={600}
-                height={400}
-                data-ai-hint={images[0].hint}
-              />
-            </div>
-            <div>
-              <Image
-                className="h-auto max-w-full rounded-lg"
-                src={images[1].src}
-                alt={images[1].alt}
-                width={400}
-                height={600}
-                data-ai-hint={images[1].hint}
-              />
-            </div>
-          </div>
-        </div>
+        <ParallaxScrollSecond images={images} />
       </div>
     </section>
   );
 }
+
+const images = [
+  "https://images.unsplash.com/photo-1554080353-a576cf803bda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80",
+  "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3070&q=80",
+  "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
+  "https://images.unsplash.com/photo-1682686581854-5e71f58e7e3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
+  "https://images.unsplash.com/photo-1510784722466-f2aa9c52fff6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
+  "https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
+  "https://images.unsplash.com/photo-1439853949127-fa647821eba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2640&q=80",
+  "https://images.unsplash.com/photo-1554080353-a576cf803bda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80",
+  "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3070&q=80",
+];
