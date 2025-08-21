@@ -1,6 +1,6 @@
 import { Hero } from "@/components/landing/Hero";
 import { About } from "@/components/landing/About";
-import { Features } from "@/components/landing/Features";
+import { Lamp } from "@/components/landing/Lamp";
 import { ProductShowcase } from "@/components/landing/ProductShowcase";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { NewsletterForm } from "@/components/landing/NewsletterForm";
@@ -10,7 +10,7 @@ export default function Home() {
     <>
       <Hero />
       <About />
-      <Features />
+      <Lamp />
       <ProductShowcase />
       <Testimonials />
       <NewsletterForm />
