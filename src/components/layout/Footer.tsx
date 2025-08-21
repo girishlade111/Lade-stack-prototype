@@ -43,7 +43,6 @@ export function Footer() {
         <div className="flex flex-col items-center sm:flex-row sm:justify-between">
           <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} SaaS Showcase. All Rights Reserved.</p>
           <div className="flex mt-4 sm:mt-0 -mx-2">
-            <Link href="/#about" className="px-2 text-sm text-muted-foreground hover:text-primary transition-colors">About</Link>
             <Link href="/products" className="px-2 text-sm text-muted-foreground hover:text-primary transition-colors">Products</Link>
             <Link href="/tagline-generator" className="px-2 text-sm text-muted-foreground hover:text-primary transition-colors">AI Generator</Link>
           </div>

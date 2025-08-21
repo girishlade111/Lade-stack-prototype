@@ -22,7 +22,6 @@ import { products } from "@/lib/products";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
-  { href: "/#about", label: "About" },
   { href: "/#clients", label: "Clients" },
   { href: "/tagline-generator", label: "AI Tagline Generator", isAI: true },
 ];
