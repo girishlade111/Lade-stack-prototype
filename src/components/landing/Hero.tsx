@@ -11,7 +11,7 @@ export function Hero() {
           Powerful Developer Tools, Simplified.
         </h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
-          We build powerful, intuitive, and scalable SaaS solutions to help your business thrive in the digital age.
+          LadeStack brings you modern, AI-powered SaaS tools designed for developers, startups, and creators. Build, test, and scale your projects faster with simple, reliable, and efficient solutions—all in one place.
         </p>
         <div className="mt-10 flex items-center justify-center gap-x-6">
           <Button asChild size="lg">
