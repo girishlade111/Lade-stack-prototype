@@ -8,7 +8,7 @@ export function Hero() {
     <section className="relative bg-background">
       <BackgroundPaths>
         <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          The Future of Software is Here
+          Powerful Developer Tools, Simplified.
         </h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
           We build powerful, intuitive, and scalable SaaS solutions to help your business thrive in the digital age.
