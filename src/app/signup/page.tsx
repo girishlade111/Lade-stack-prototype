@@ -42,14 +42,14 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="w-full h-screen min-h-[700px] flex items-center justify-center bg-background p-4">
+    <div className="w-full min-h-[calc(100vh-4rem)] flex items-center justify-center bg-background p-4">
       <motion.div
-        className="w-full max-w-5xl h-[700px] grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border"
+        className="w-full max-w-5xl h-auto lg:h-[700px] grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <div className="hidden lg:block">
+        <div className="hidden lg:block h-[400px] lg:h-full">
           <ImageSlider images={images} interval={4000} />
         </div>
         <div className="w-full h-full bg-card text-card-foreground flex flex-col items-center justify-center p-8 md:p-12">
