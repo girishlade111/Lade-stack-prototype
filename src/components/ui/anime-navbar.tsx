@@ -19,33 +19,20 @@ interface NavBarProps {
   defaultActive?: string
 }
 
-export function AnimeNavBar({ items, className, defaultActive = "Home" }: NavBarProps) {
+export function AnimeNavBar({ items, className, defaultActive }: NavBarProps) {
   const pathname = usePathname()
   const [mounted, setMounted] = useState(false)
   const [hoveredTab, setHoveredTab] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<string>(defaultActive)
-  const [isMobile, setIsMobile] = useState(false)
+  
+  const [activeTab, setActiveTab] = useState<string>(defaultActive || items[0].name);
 
   useEffect(() => {
     setMounted(true)
   }, [])
-
+  
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-
-    handleResize()
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
-  useEffect(() => {
-    const currentItem = items.find(item => item.url === pathname)
-    if (currentItem) {
-      setActiveTab(currentItem.name)
-    }
-  }, [pathname, items])
+    setActiveTab(defaultActive || items[0].name)
+  }, [defaultActive, items])
 
 
   if (!mounted) return null
