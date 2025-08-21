@@ -1,6 +1,6 @@
 "use client";
 
-import { Home, Package, Users, Bot } from 'lucide-react';
+import { Home, Package, Users, Bot, UserPlus } from 'lucide-react';
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 const navItems: NavItem[] = [
@@ -8,6 +8,7 @@ const navItems: NavItem[] = [
   { href: "/products", name: "Products", icon: Package },
   { href: "/#clients", name: "Clients", icon: Users },
   { href: "/tagline-generator", name: "AI Generator", icon: Bot },
+  { href: "/signup", name: "Sign Up", icon: UserPlus },
 ];
 
 export function Header() {

@@ -27,6 +27,9 @@ export function NavBar({ items, className }: NavBarProps) {
     if (item.href === "/") {
         return pathname === "/"
     }
+    if (item.href.startsWith("/#")) {
+      return false; // Never select anchor links as active based on path
+    }
     return pathname.startsWith(item.href)
   });
   const activeTab = activeItem?.name || items[0].name
