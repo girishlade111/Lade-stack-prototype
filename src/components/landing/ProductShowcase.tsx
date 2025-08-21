@@ -40,30 +40,34 @@ export function ProductShowcase() {
             Explore our tools, crafted to solve your most pressing business challenges.
           </p>
         </div>
-        <div className="mx-auto my-8 grid w-full max-w-7xl grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+        <div className="mx-auto mt-16 grid w-full max-w-7xl grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product) => (
-            <Link href={`/products/${product.id}`} key={product.id} className="scale-in group visible cursor-pointer">
+            <Link href={`/products/${product.id}`} key={product.id} className="group cursor-pointer">
                 <div
                     className="relative transform overflow-hidden rounded-2xl p-6 shadow-lg transition-all duration-300 group-hover:scale-105 hover:shadow-xl h-full flex flex-col"
                     style={{
                         backgroundImage: `url(${backgroundImages[product.id] || 'https://images.unsplash.com/photo-1635776062360-af423602aff3?w=800&q=80'})`,
                         backgroundSize: 'cover',
+                        backgroundPosition: 'center',
                     }}
                 >
-                    <div className="relative flex-grow">
-                        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-white/20">
-                            {productIcons[product.id] || <Code className="h-6 w-6 text-white" />}
+                    <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors duration-300"></div>
+                    <div className="relative flex-grow flex flex-col justify-between">
+                        <div>
+                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-white/20">
+                                {productIcons[product.id] || <Code className="h-6 w-6 text-white" />}
+                            </div>
+                            <h3 className="mb-2 font-sans text-xl font-medium text-white">
+                                {product.name}
+                            </h3>
+                            <p className="mb-4 font-sans text-sm text-white/80">
+                                {product.tagline}
+                            </p>
                         </div>
-                        <h3 className="mb-2 font-sans text-lg font-medium text-white">
-                            {product.name}
-                        </h3>
-                        <p className="mb-4 font-sans text-sm text-white/80">
-                            {product.tagline}
-                        </p>
-                    </div>
-                    <div className="flex items-center text-white/60 mt-auto">
-                        {featureIcons[product.id] || <TrendingUp className="mr-1 h-4 w-4" />}
-                        <span className="font-sans text-xs">{featureText[product.id] || "High performance"}</span>
+                        <div className="flex items-center text-white/60 mt-auto pt-4">
+                            {featureIcons[product.id] || <TrendingUp className="mr-1 h-4 w-4" />}
+                            <span className="font-sans text-xs">{featureText[product.id] || "High performance"}</span>
+                        </div>
                     </div>
                 </div>
             </Link>

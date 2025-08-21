@@ -48,7 +48,7 @@ function ServiceItem({ icon, secondaryIcon, title, description, variants, delay,
         </h3>
       </motion.div>
       <motion.p
-        className="text-sm text-muted-foreground leading-relaxed pl-12"
+        className="text-sm text-muted-foreground leading-relaxed md:pl-12"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: delay + 0.4 }}
@@ -56,7 +56,7 @@ function ServiceItem({ icon, secondaryIcon, title, description, variants, delay,
         {description}
       </motion.p>
       <motion.div
-        className="mt-3 pl-12 flex items-center text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="mt-3 md:pl-12 flex items-center text-primary text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         initial={{ opacity: 0 }}
         animate={{ opacity: 0 }}
       >
@@ -304,8 +304,8 @@ export function About() {
           We are a passionate team of developers and innovators dedicated to building powerful, beautiful, and scalable SaaS solutions. With a relentless focus on user experience, we transform complex problems into elegant technology.
         </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          <div className="space-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
+          <div className="space-y-12 md:space-y-16">
             {services
               .filter((service) => service.position === "left")
               .map((service, index) => (
@@ -322,7 +322,7 @@ export function About() {
               ))}
           </div>
 
-          <div className="flex justify-center items-center order-first md:order-none mb-8 md:mb-0">
+          <div className="flex justify-center items-center order-first md:order-none my-8 md:my-0">
             <motion.div className="relative w-full max-w-xs" variants={itemVariants}>
               <motion.div
                 className="rounded-md overflow-hidden shadow-xl"
@@ -405,7 +405,7 @@ export function About() {
             </motion.div>
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-12 md:space-y-16">
             {services
               .filter((service) => service.position === "right")
               .map((service, index) => (

@@ -44,15 +44,15 @@ export default function SignUpPage() {
   return (
     <div className="w-full min-h-[calc(100vh-4rem)] flex items-center justify-center bg-background p-4">
       <motion.div
-        className="w-full max-w-5xl h-auto lg:h-[700px] grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border"
+        className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl border"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <div className="hidden lg:block h-[400px] lg:h-full">
+        <div className="h-64 lg:h-auto">
           <ImageSlider images={images} interval={4000} />
         </div>
-        <div className="w-full h-full bg-card text-card-foreground flex flex-col items-center justify-center p-8 md:p-12">
+        <div className="w-full bg-card text-card-foreground flex flex-col items-center justify-center p-8 md:p-12">
           <motion.div
             className="w-full max-w-sm"
             variants={containerVariants}
@@ -66,7 +66,7 @@ export default function SignUpPage() {
               Join us and start your journey today.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <Button variant="outline">
                 <Chrome className="mr-2 h-4 w-4" />
                 Google
