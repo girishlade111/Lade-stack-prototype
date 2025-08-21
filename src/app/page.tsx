@@ -4,11 +4,13 @@ import { Lamp } from "@/components/landing/Lamp";
 import { ProductShowcase } from "@/components/landing/ProductShowcase";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { Pricing } from "@/components/landing/Pricing";
+import { Video } from "@/components/landing/Video";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <Video />
       <About />
       <Lamp />
       <ProductShowcase />
