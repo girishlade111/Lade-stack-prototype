@@ -7,12 +7,10 @@ import * as z from "zod";
 import { generateProductTagline } from "@/lib/actions";
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Bot, Sparkles, Clipboard, ClipboardCheck } from "lucide-react";
+import { PromptInputBox } from "./ui/ai-prompt-box";
 
 const formSchema = z.object({
   productName: z.string().min(2, "Product name must be at least 2 characters."),
@@ -26,18 +24,22 @@ export function TaglineGenerator() {
   const [isLoading, setIsLoading] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const { toast } = useToast();
+  
+  const [productName, setProductName] = useState('');
+  const [productDescription, setProductDescription] = useState('');
 
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      productName: "",
-      productDescription: "",
-    },
-  });
 
-  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+  const handleSend = async (message: string) => {
     setIsLoading(true);
     setGeneratedTagline(null);
+
+    // The prompt box only gives us one message string. We'll use it as the description.
+    // We can use a fixed product name or enhance this later.
+    const data = {
+        productName: "My SaaS Product",
+        productDescription: message
+    };
+
     try {
       const result = await generateProductTagline(data);
       if (result && result.tagline) {
@@ -69,67 +71,34 @@ export function TaglineGenerator() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 font-headline">
-          <Bot />
-          Generate a Tagline
-        </CardTitle>
-        <CardDescription>Fill in your product details below to get started.</CardDescription>
-      </CardHeader>
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="space-y-4">
-            <FormField
-              control={form.control}
-              name="productName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Product Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., CodeStream" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="productDescription"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Product Description</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Describe what your product does..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </CardContent>
-          <CardFooter className="flex flex-col items-stretch gap-4">
-            <Button type="submit" disabled={isLoading}>
-              {isLoading ? "Generating..." : "Generate Tagline"}
-              <Sparkles className="ml-2 h-4 w-4" />
-            </Button>
-            
-            {isLoading && (
-              <div className="text-center text-muted-foreground text-sm">
-                Our AI is thinking...
-              </div>
-            )}
-            
-            {generatedTagline && (
-              <div className="mt-4 p-4 bg-secondary rounded-lg text-center relative">
-                <p className="text-lg font-semibold text-primary">"{generatedTagline}"</p>
-                <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={handleCopy}>
-                  {isCopied ? <ClipboardCheck className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
-                </Button>
-              </div>
-            )}
-          </CardFooter>
-        </form>
-      </Form>
-    </Card>
+    <>
+      <PromptInputBox 
+        onSend={handleSend} 
+        isLoading={isLoading}
+        placeholder="Describe your product and let our AI do the magic..."
+      />
+
+      {isLoading && (
+        <div className="text-center text-muted-foreground text-sm mt-4">
+          Our AI is thinking...
+        </div>
+      )}
+      
+      {generatedTagline && !isLoading && (
+        <Card className="mt-8">
+            <CardHeader>
+                <CardTitle className="font-headline text-xl">Generated Tagline</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="p-4 bg-secondary rounded-lg text-center relative">
+                    <p className="text-lg font-semibold text-primary">"{generatedTagline}"</p>
+                    <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={handleCopy}>
+                    {isCopied ? <ClipboardCheck className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
+                    </Button>
+                </div>
+            </CardContent>
+        </Card>
+      )}
+    </>
   );
 }
