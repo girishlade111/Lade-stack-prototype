@@ -4,7 +4,6 @@ import { products, type Product } from '@/lib/products';
 import { ProductHero } from '@/components/product/ProductHero';
 import { ProductFeatures } from '@/components/product/ProductFeatures';
 import { ProductScreenshots } from '@/components/product/ProductScreenshots';
-import { Pricing } from '@/components/product/Pricing';
 import { FAQ } from '@/components/product/FAQ';
 
 type Props = {
@@ -38,7 +37,6 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       <ProductHero product={product} />
       <ProductFeatures product={product} />
       <ProductScreenshots product={product} />
-      <Pricing product={product} />
       <FAQ product={product} />
     </>
   );
