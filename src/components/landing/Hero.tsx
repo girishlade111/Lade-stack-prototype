@@ -1,14 +1,12 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronRight } from 'lucide-react';
+import { BackgroundPaths } from '@/components/ui/background-paths';
 
 export function Hero() {
   return (
     <section className="relative bg-background">
-      <div className="container mx-auto px-6 py-24 sm:py-32 lg:py-40 text-center">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-1/2 top-0 h-[40rem] w-[80rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"></div>
-        </div>
+      <BackgroundPaths>
         <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
           The Future of Software is Here
         </h1>
@@ -27,7 +25,7 @@ export function Hero() {
             </Link>
           </Button>
         </div>
-      </div>
+      </BackgroundPaths>
     </section>
   );
 }
