@@ -1,11 +1,12 @@
 "use client";
 
-import { Home, Package, Users, Bot, UserPlus } from 'lucide-react';
+import { Home, Package, Users, Bot, UserPlus, DollarSign } from 'lucide-react';
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 const navItems: NavItem[] = [
   { href: "/", name: "Home", icon: Home },
   { href: "/products", name: "Products", icon: Package },
+  { href: "/pricing", name: "Pricing", icon: DollarSign },
   { href: "/#clients", name: "Clients", icon: Users },
   { href: "/tagline-generator", name: "AI Generator", icon: Bot },
   { href: "/signup", name: "Sign Up", icon: UserPlus },
