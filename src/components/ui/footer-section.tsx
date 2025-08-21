@@ -10,7 +10,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { Github, Linkedin, Send, Twitter } from "lucide-react"
+import { Github, Linkedin, Send, Instagram, Codepen, Mail } from "lucide-react"
 import Link from "next/link"
 
 function Footerdemo() {
@@ -64,29 +64,14 @@ function Footerdemo() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button asChild variant="outline" size="icon" className="rounded-full">
-                      <a href="#" target="_blank" rel="noopener noreferrer">
+                      <a href="https://github.com/girishlade111" target="_blank" rel="noopener noreferrer">
                         <Github className="h-4 w-4" />
                         <span className="sr-only">GitHub</span>
                       </a>
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Follow us on GitHub</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button asChild variant="outline" size="icon" className="rounded-full">
-                      <a href="#" target="_blank" rel="noopener noreferrer">
-                        <Twitter className="h-4 w-4" />
-                        <span className="sr-only">Twitter</span>
-                      </a>
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Follow us on Twitter</p>
+                    <p>Follow on GitHub</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -94,14 +79,59 @@ function Footerdemo() {
                 <Tooltip>
                   <TooltipTrigger asChild>
                      <Button asChild variant="outline" size="icon" className="rounded-full">
-                      <a href="#" target="_blank" rel="noopener noreferrer">
+                      <a href="https://www.linkedin.com/in/girish-lade-075bba201/" target="_blank" rel="noopener noreferrer">
                         <Linkedin className="h-4 w-4" />
                         <span className="sr-only">LinkedIn</span>
                       </a>
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Connect with us on LinkedIn</p>
+                    <p>Connect on LinkedIn</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+               <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button asChild variant="outline" size="icon" className="rounded-full">
+                      <a href="https://www.instagram.com/girish_lade_/" target="_blank" rel="noopener noreferrer">
+                        <Instagram className="h-4 w-4" />
+                        <span className="sr-only">Instagram</span>
+                      </a>
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Follow on Instagram</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button asChild variant="outline" size="icon" className="rounded-full">
+                      <a href="https://codepen.io/Girish-Lade-the-looper" target="_blank" rel="noopener noreferrer">
+                        <Codepen className="h-4 w-4" />
+                        <span className="sr-only">Codepen</span>
+                      </a>
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>See my work on Codepen</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+               <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button asChild variant="outline" size="icon" className="rounded-full">
+                      <a href="mailto:girishlade111@gmail.com">
+                        <Mail className="h-4 w-4" />
+                        <span className="sr-only">Email</span>
+                      </a>
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Send an Email</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
