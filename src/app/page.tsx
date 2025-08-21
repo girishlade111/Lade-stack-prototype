@@ -3,7 +3,7 @@ import { About } from "@/components/landing/About";
 import { Lamp } from "@/components/landing/Lamp";
 import { ProductShowcase } from "@/components/landing/ProductShowcase";
 import { Testimonials } from "@/components/landing/Testimonials";
-import { NewsletterForm } from "@/components/landing/NewsletterForm";
+import { Pricing } from "@/components/landing/Pricing";
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
       <Lamp />
       <ProductShowcase />
       <Testimonials />
-      <NewsletterForm />
+      <Pricing />
     </>
   );
 }
