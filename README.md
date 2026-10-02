@@ -100,3 +100,9 @@ Customizing the website to fit your brand is straightforward.
 *   `npm run start`: Starts the production server.
 *   `npm run lint`: Lints the codebase to check for errors and style issues.
 *   `npm run genkit:dev`: Starts the Genkit development server for your AI flows.
+
+---
+
+## Author
+
+Built by Girish Lade — https://ladestack.in
